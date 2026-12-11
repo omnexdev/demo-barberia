@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BARBERÍA NOIR — Estilo & Precisión</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a227;--dark:#0a0a0a;--card:#141414;--txt:#eaeaea;--muted:#8a8a8a}
+body{background:var(--dark);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,.75);backdrop-filter:blur(14px);z-index:100;border-bottom:1px solid rgba(201,162,39,.15)}
+.logo{font-family:'Bebas Neue';font-size:28px;letter-spacing:3px;color:var(--gold)}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{color:var(--txt);text-decoration:none;font-size:14px;letter-spacing:1px;transition:.3s}
+nav a:hover{color:var(--gold)}
+.btn-nav{background:var(--gold);color:#000;padding:10px 22px;border-radius:40px;font-weight:600;text-decoration:none}
+@media(max-width:768px){nav ul{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;position:relative;background:radial-gradient(ellipse at 50% 40%,rgba(201,162,39,.12),transparent 60%),url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&q=80') center/cover;background-blend-mode:overlay}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.7),rgba(10,10,10,.95))}
+.hero>*{position:relative;z-index:2}
+.hero h1{font-family:'Bebas Neue';font-size:clamp(60px,12vw,140px);line-height:.9;letter-spacing:6px;color:#fff;text-shadow:0 0 60px rgba(201,162,39,.4)}
+.hero h1 span{color:var(--gold);display:block}
+.hero p{max-width:520px;margin:24px auto;color:var(--muted);font-size:17px;line-height:1.7}
+.cta{display:inline-block;margin-top:16px;padding:16px 42px;background:linear-gradient(135deg,var(--gold),#e8c547);color:#000;font-weight:800;letter-spacing:2px;border-radius:50px;text-decoration:none;transition:.3s;box-shadow:0 10px 40px rgba(201,162,39,.35)}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(201,162,39,.5)}
+
+/* SECCIONES */
+section{padding:100px 8%}
+.sec-title{font-family:'Bebas Neue';font-size:clamp(38px,6vw,64px);letter-spacing:4px;text-align:center;margin-bottom:12px}
+.sec-title span{color:var(--gold)}
+.sec-sub{text-align:center;color:var(--muted);margin-bottom:56px;font-size:15px;letter-spacing:1px}
+
+/* SERVICIOS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.serv{background:var(--card);border:1px solid rgba(201,162,39,.12);border-radius:18px;padding:36px 28px;transition:.35s;position:relative;overflow:hidden}
+.serv:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.serv .ico{font-size:40px;margin-bottom:18px}
+.serv h3{font-size:20px;margin-bottom:10px;letter-spacing:.5px}
+.serv p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+.price{font-family:'Bebas Neue';font-size:32px;color:var(--gold);letter-spacing:1px}
+
+/* RESERVAS */
+#reservas{background:linear-gradient(180deg,var(--dark),#0f0f0f)}
+.form-box{max-width:560px;margin:0 auto;background:var(--card);border:1px solid rgba(201,162,39,.18);border-radius:22px;padding:44px 36px}
+.form-box label{display:block;font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;margin-top:20px}
+.form-box input,.form-box select{width:100%;padding:14px 16px;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;color:var(--txt);font-size:15px;font-family:'Inter';transition:.25s}
+.form-box input:focus,.form-box select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.15)}
+.form-box button{margin-top:32px;width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),#e8c547);border:none;border-radius:12px;color:#000;font-weight:800;font-size:16px;letter-spacing:2px;cursor:pointer;transition:.3s}
+.form-box button:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,162,39,.4)}
+
+/* GALERÍA */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gal img{width:100%;height:260px;object-fit:cover;border-radius:14px;filter:grayscale(.4);transition:.4s}
+.gal img:hover{filter:grayscale(0);transform:scale(1.03)}
+
+/* FOOTER */
+footer{background:#070707;padding:60px 8% 30px;text-align:center;border-top:1px solid rgba(201,162,39,.15)}
+footer .logo{margin-bottom:16px}
+footer p{color:var(--muted);font-size:13px;margin-top:8px}
+.socials{display:flex;justify-content:center;gap:18px;margin:20px 0}
+.socials a{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(201,162,39,.3);border-radius:50%;color:var(--gold);text-decoration:none;transition:.3s}
+.socials a:hover{background:var(--gold);color:#000}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:#000;padding:16px 32px;border-radius:50px;font-weight:700;z-index:999;transition:.4s;box-shadow:0 10px 40px rgba(201,162,39,.5)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">NOIR BARBER</div>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+  </ul>
+  <a href="#reservas" class="btn-nav">Reservar</a>
+</nav>
+
+<div class="hero">
+  <h1>ESTILO<span>NOIR</span></h1>
+  <p>Cortes de precisión, afeitado clásico y actitud moderna. Tu mejor versión empieza aquí.</p>
+  <a href="#reservas" class="cta">RESERVA TU CITA</a>
+</div>
+
+<section id="servicios">
+  <h2 class="sec-title">NUESTROS <span>SERVICIOS</span></h2>
+  <p class="sec-sub">Precisión en cada detalle</p>
+  <div class="grid">
+    <div class="serv"><div class="ico">✂️</div><h3>Corte Clásico</h3><p>Tijera y máquina, lavado y peinado profesional.</p><div class="price">C$ 180</div></div>
+    <div class="serv"><div class="ico">🪒</div><h3>Afeitado Premium</h3><p>Toalla caliente, navaja y bálsamo hidratante.</p><div class="price">C$ 150</div></div>
+    <div class="serv"><div class="ico">👑</div><h3>Corte + Barba</h3><p>Combo completo con diseño y perfilado.</p><div class="price">C$ 280</div></div>
+    <div class="serv"><div class="ico">⚡</div><h3>Fade Express</h3><p>Degradado perfecto en tiempo récord.</p><div class="price">C$ 200</div></div>
+    <div class="serv"><div class="ico">🎨</div><h3>Color & Diseño</h3><p>Tintes, mechas y diseños personalizados.</p><div class="price">C$ 350</div></div>
+    <div class="serv"><div class="ico">💧</div><h3>Tratamiento Capilar</h3><p>Hidratación profunda y masaje relajante.</p><div class="price">C$ 220</div></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <h2 class="sec-title">NUESTRO <span>TRABAJO</span></h2>
+  <p class="sec-sub">Cada corte cuenta una historia</p>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Corte">
+    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80" alt="Barba">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80" alt="Estilo">
+    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Fade">
+  </div>
+</section>
+
+<section id="reservas">
+  <h2 class="sec-title">RESERVA TU <span>CITA</span></h2>
+  <p class="sec-sub">Elige día y hora, te confirmamos por WhatsApp</p>
+  <div class="form-box">
+    <form id="bookingForm">
+      <label>Nombre completo</label>
+      <input type="text" id="nombre" required placeholder="Tu nombre">
+      <label>Teléfono / WhatsApp</label>
+      <input type="tel" id="telefono" required placeholder="+505 8888 8888">
+      <label>Servicio</label>
+      <select id="servicio" required>
+        <option value="Corte Clásico - C$180">Corte Clásico — C$180</option>
+        <option value="Afeitado Premium - C$150">Afeitado Premium — C$150</option>
+        <option value="Corte + Barba - C$280">Corte + Barba — C$280</option>
+        <option value="Fade Express - C$200">Fade Express — C$200</option>
+        <option value="Color & Diseño - C$350">Color & Diseño — C$350</option>
+        <option value="Tratamiento Capilar - C$220">Tratamiento Capilar — C$220</option>
+      </select>
+      <label>Fecha</label>
+      <input type="date" id="fecha" required>
+      <label>Hora</label>
+      <select id="hora" required>
+        <option>09:00</option><option>10:00</option><option>11:00</option>
+        <option>12:00</option><option>14:00</option><option>15:00</option>
+        <option>16:00</option><option>17:00</option><option>18:00</option>
+      </select>
+      <button type="submit">CONFIRMAR RESERVA</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">NOIR BARBER</div>
+  <div class="socials">
+    <a href="#">📷</a><a href="#">📘</a><a href="#">💬</a>
+  </div>
+  <p>Managua, Nicaragua · Lun-Sáb 9:00-19:00</p>
+  <p style="margin-top:14px;font-size:12px">© 2025 NOIR BARBER — Demo creada por Omnex Agent</p>
+</footer>
+
+<div class="toast" id="toast">✅ Reserva guardada</div>
+
+<script>
+const WA = '50588888888'; // Cambiar por número real
+const form = document.getElementById('bookingForm');
+const toast = document.getElementById('toast');
+
+// Fecha mínima = hoy
+const f = document.getElementById('fecha');
+const hoy = new Date().toISOString().split('T')[0];
+f.min = hoy;
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const reserva = {
+    id: Date.now(),
+    nombre: document.getElementById('nombre').value,
+    telefono: document.getElementById('telefono').value,
+    servicio: document.getElementById('servicio').value,
+    fecha: document.getElementById('fecha').value,
+    hora: document.getElementById('hora').value,
+    creada: new Date().toISOString()
+  };
+  const list = JSON.parse(localStorage.getItem('noir_reservas') || '[]');
+  list.push(reserva);
+  localStorage.setItem('noir_reservas', JSON.stringify(list));
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+  const msg = encodeURIComponent(
+    `*NUEVA RESERVA — NOIR BARBER*\n\n👤 ${reserva.nombre}\n📞 ${reserva.telefono}\n✂️ ${reserva.servicio}\n📅 ${reserva.fecha}\n🕐 ${reserva.hora}`
+  );
+  setTimeout(() => window.open(`https://wa.me/${WA}?text=${msg}`, '_blank'), 700);
+  form.reset();
+});
+</script>
+</body>
+</html>

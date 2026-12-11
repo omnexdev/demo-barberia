@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIR — Panel Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#eaeaea;font-family:'Inter',sans-serif;min-height:100vh}
+header{padding:22px 6%;border-bottom:1px solid rgba(201,162,39,.2);display:flex;justify-content:space-between;align-items:center;background:#0f0f0f}
+h1{font-family:'Bebas Neue';font-size:30px;letter-spacing:3px;color:#c9a227}
+a{color:#c9a227;text-decoration:none;font-size:13px;letter-spacing:1px}
+main{padding:40px 6%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:36px}
+.stat{background:#141414;border:1px solid rgba(201,162,39,.15);border-radius:14px;padding:22px}
+.stat .n{font-family:'Bebas Neue';font-size:38px;color:#c9a227}
+.stat .l{font-size:12px;letter-spacing:1.5px;color:#8a8a8a;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;background:#141414;border-radius:14px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #222}
+th{background:#0f0f0f;color:#c9a227;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+tr:hover td{background:#181818}
+.del{background:#3a1414;color:#ff6b6b;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12px}
+.del:hover{background:#ff6b6b;color:#000}
+.empty{text-align:center;color:#8a8a8a;padding:60px 20px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>NOIR · ADMIN</h1>
+  <a href="index.html">← Ver sitio</a>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><div class="n" id="total">0</div><div class="l">Reservas</div></div>
+    <div class="stat"><div class="n" id="hoy">0</div><div class="l">Hoy</div></div>
+    <div class="stat"><div class="n" id="prox">0</div><div class="l">Próximas</div></div>
+  </div>
+  <div id="tablaWrap"></div>
+</main>
+<script>
+function render(){
+  const list = JSON.parse(localStorage.getItem('noir_reservas') || '[]');
+  const hoyStr = new Date().toISOString().split('T')[0];
+  document.getElementById('total').textContent = list.length;
+  document.getElementById('hoy').textContent = list.filter(r => r.fecha === hoyStr).length;
+  document.getElementById('prox').textContent = list.filter(r => r.fecha >= hoyStr).length;
+  const wrap = document.getElementById('tablaWrap');
+  if(!list.length){ wrap.innerHTML = '<div class="empty">Aún no hay reservas registradas.</div>'; return; }
+  let html = '<table><thead><tr><th>Cliente</th><th>Teléfono</th><th>Servicio</th><th>Fecha</th><th>Hora</th><th></th></tr></thead><tbody>';
+  list.slice().reverse().forEach(r => {
+    html += `<tr><td>${r.nombre}</td><td>${r.telefono}</td><td>${r.servicio}</td><td>${r.fecha}</td><td>${r.hora}</td><td><button class="del" onclick="borrar(${r.id})">Eliminar</button></td></tr>`;
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+}
+function borrar(id){
+  if(!confirm('¿Eliminar esta reserva?')) return;
+  let list = JSON.parse(localStorage.getItem('noir_reservas') || '[]');
+  list = list.filter(r => r.id !== id);
+  localStorage.setItem('noir_reservas', JSON.stringify(list));
+  render();
+}
+render();
+</script>
+</body>
+</html>
